@@ -1,0 +1,44 @@
+services:
+  task-flow-migrator:
+    container_name: task-flow-migrator
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      target: bundle-exec
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_HOST: host.docker.internal
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+  
+  task-flow:
+    container_name: task-flow
+    depends_on:
+      task-flow-migrator:
+        condition: service_completed_successfully
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      target: api-exec
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    environment:
+      DB_NAME: ${DB_NAME}
+      DB_HOST: host.docker.internal
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      JWT_ISSUER: notes-api
+      JWT_AUDIENCE: notes-api-client
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
+      ADMIN_FIRST_NAME: ${ADMIN_FIRST_NAME}
+      ADMIN_LAST_NAME: ${ADMIN_LAST_NAME}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_BOOTSTRAP_ENABLED: ${ADMIN_BOOTSTRAP_ENABLED}
