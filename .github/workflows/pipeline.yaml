@@ -25,9 +25,12 @@ jobs:
         run: dotnet build --no-incremental
       - name: Run test
         run: |
-          dotnet restore Tests/Notes.Manager.IntegrationTests/Notes.Manager.IntegrationTests.csproj
-          dotnet build Tests/Notes.Manager.IntegrationTests/Notes.Manager.IntegrationTests.csproj --configuration Release --no-restore
-          dotnet test Tests/Notes.Manager.IntegrationTests/Notes.Manager.IntegrationTests.csproj --configuration Release --no-build --no-restore
+          dotnet restore TaskFlow.IntegrationTests/TaskFlow.IntegrationTests.csproj
+           dotnet restore TaskFlow.UnitTests/TaskFlow.UnitTests.csproj
+          dotnet build TaskFlow.IntegrationTests/TaskFlow.IntegrationTests.csproj --configuration Release --no-restore
+           dotnet build TaskFlow.UnitTests/TaskFlow.UnitTests.csproj --configuration Release --no-restore
+          dotnet test TaskFlow.IntegrationTests/TaskFlow.IntegrationTests.csproj --configuration Release --no-build --no-restore
+           dotnet test TaskFlow.UnitTests/TaskFlow.UnitTests.csproj --configuration Release --no-build --no-restore
   build-image:
     needs: verify
     runs-on: ubuntu-latest
