@@ -39,8 +39,8 @@ jobs:
       contents: read
     env:
       REGISTRY: ghcr.io
-      IMAGE_NAME: task_flow
-      MIGRATOR_NAME: ef-bundle
+      IMAGE_NAME: task-flow-api
+      MIGRATOR_NAME: task-flow-migrator
       USER_NAME: timazver
     steps:
       - name: Checkout code
