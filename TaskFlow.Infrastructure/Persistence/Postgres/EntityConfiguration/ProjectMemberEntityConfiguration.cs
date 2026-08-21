@@ -5,13 +5,15 @@ using TaskFlow.Domain.Users.Entities;
 
 namespace TaskFlow.Infrastructure.Persistence.Postgres.EntityConfiguration;
 
-public class ProjectMemberEntityConfiguration: IEntityTypeConfiguration<ProjectMemberEntity>
+public class ProjectMemberEntityConfiguration : IEntityTypeConfiguration<ProjectMemberEntity>
 {
     public void Configure(EntityTypeBuilder<ProjectMemberEntity> builder)
     {
         builder.HasKey(e =>
-        new {
-            e.UserId, e.ProjectId
+        new
+        {
+            e.UserId,
+            e.ProjectId
         });
         builder
             .HasOne<ProjectEntity>().

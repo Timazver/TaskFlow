@@ -10,7 +10,7 @@ public sealed class ApplicationDbContextFactory
 {
     public ApplicationDbContext CreateDbContext(string[] args)
     {
-      
+
         var dummyConnectionString = "Host=;Username=;Password=;Database=";
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseNpgsql(dummyConnectionString)

@@ -1,4 +1,5 @@
 namespace TaskFlow.Domain.Users.Entities;
+
 public enum UserRole
 {
     Admin,
