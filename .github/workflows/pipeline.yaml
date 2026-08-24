@@ -91,14 +91,24 @@ jobs:
       contents: read
     env:
       VPS_ADDRESS: 89.167.6.142
+      SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
     steps:
       - name: Deploy image via SSH
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
-          ssh-keyscan -H "${{ env.VPS_ADDRESS }}" >> ~/.ssh/known_hosts
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
+          ssh-keygen -lf ~/.ssh/id_ed25519
+
+          ssh-keyscan -H "$VPS_ADDRESS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
           SHORT_SHA="${GITHUB_SHA::7}"
-          ssh deployer@${{ env.VPS_ADDRESS }} \
-          "${{ secrets.GHCR_PAT }} sha-${SHORT_SHA}"
+          ssh \
+            -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "deployer@$VPS_ADDRESS" \
+            "task-flow ${{ secrets.GHCR_PAT }} sha-${SHORT_SHA}"
