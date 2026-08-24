@@ -12,7 +12,7 @@ RUN dotnet tool restore
 FROM base AS build-ef-bundle
 RUN dotnet ef migrations bundle \
     --self-contained \
-    --target-runtime linux-arm64 \
+    --target-runtime linux-amd64 \
     --output /app/ef_bundle \
     --project ./TaskFlow.Infrastructure/TaskFlow.Infrastructure.csproj \
     --startup-project ./TaskFlow.Api/TaskFlow.Api.csproj
