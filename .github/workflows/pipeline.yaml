@@ -111,4 +111,4 @@ jobs:
             -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             "deployer@$VPS_ADDRESS" \
-            "task-flow ${{ secrets.GHCR_PAT }} sha-${SHORT_SHA}"
+            "${{ secrets.GHCR_PAT }} sha-${SHORT_SHA}"
